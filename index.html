@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: #f5f5f5;
+            color: #000;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .navbar-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0a66c2;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-logo span {
+            color: #0a66c2;
+        }
+
+        .navbar-search {
+            flex: 1;
+            margin: 0 20px;
+            max-width: 300px;
+        }
+
+        .navbar-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            background-color: #eef3f8;
+            font-size: 14px;
+        }
+
+        .navbar-search input::placeholder {
+            color: #666;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .navbar-nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .navbar-nav a:hover {
+            color: #0a66c2;
+            background-color: #f0f0f0;
+        }
+
+        .navbar-nav a.active {
+            color: #0a66c2;
+            border-bottom: 2px solid #0a66c2;
+        }
+
+        .navbar-icon {
+            font-size: 20px;
+        }
+
+        .navbar-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 12px;
+            border-left: 1px solid #e5e5e5;
+        }
+
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a66c2, #005a9c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        /* Sidebar - Left */
+        .sidebar-left {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .profile-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 12px;
+        }
+
+        .profile-card-header {
+            background: linear-gradient(135deg, #0a66c2, #005a9c);
+            height: 60px;
+        }
+
+        .profile-card-content {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .profile-card-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a66c2, #005a9c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            margin: -40px auto 12px;
+            border: 4px solid #fff;
+        }
+
+        .profile-card-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-card-title {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .profile-card-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0a66c2;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .profile-card-footer {
+            padding: 12px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 10px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #005a9c;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 10px;
+            background-color: #fff;
+            color: #0a66c2;
+            border: 1px solid #0a66c2;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Feed - Center */
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .post-composer {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 12px;
+        }
+
+        .composer-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .composer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a66c2, #005a9c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .composer-input {
+            flex: 1;
+            padding: 12px 16px;
+            background-color: #eef3f8;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .composer-input:hover {
+            background-color: #e8eef7;
+        }
+
+        .composer-actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .composer-action {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px;
+            color: #666;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .composer-action:hover {
+            background-color: #f0f0f0;
+            color: #0a66c2;
+        }
+
+        /* Post Card */
+        .post {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .post-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a66c2, #005a9c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .post-author-info {
+            flex: 1;
+        }
+
+        .post-author-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .post-author-title {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .post-timestamp {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .post-menu {
+            cursor: pointer;
+            font-size: 20px;
+            color: #666;
+        }
+
+        .post-content {
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #000;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            background-color: #f0f0f0;
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .post-actions {
+            display: flex;
+            padding: 8px 0;
+        }
+
+        .post-action {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            color: #666;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+            font-size: 14px;
+            border: none;
+            background: none;
+        }
+
+        .post-action:hover {
+            background-color: #f0f0f0;
+            color: #0a66c2;
+        }
+
+        /* Sidebar - Right */
+        .sidebar-right {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .widget {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 12px;
+        }
+
+        .widget-header {
+            padding: 16px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .widget-content {
+            padding: 12px 0;
+        }
+
+        .widget-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .widget-item:last-child {
+            border-bottom: none;
+        }
+
+        .widget-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .widget-item-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .widget-item-subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .widget-footer {
+            padding: 12px 16px;
+            text-align: center;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .widget-footer a {
+            color: #0a66c2;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-left,
+            .sidebar-right {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                gap: 10px;
+            }
+
+            .navbar-search {
+                max-width: 150px;
+            }
+
+            .navbar-nav {
+                gap: 10px;
+            }
+
+            .navbar-nav a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">
+                <span>in</span>
+            </a>
+            <div class="navbar-search">
+                <input type="text" placeholder="Search">
+            </div>
+            <ul class="navbar-nav">
+                <li><a href="#" class="active">
+                    <span class="navbar-icon">🏠</span>
+                    <span>Home</span>
+                </a></li>
+                <li><a href="#">
+                    <span class="navbar-icon">👥</span>
+                    <span>My Network</span>
+                </a></li>
+                <li><a href="#">
+                    <span class="navbar-icon">💼</span>
+                    <span>Jobs</span>
+                </a></li>
+                <li><a href="#">
+                    <span class="navbar-icon">💬</span>
+                    <span>Messaging</span>
+                </a></li>
+                <li><a href="#">
+                    <span class="navbar-icon">🔔</span>
+                    <span>Notifications</span>
+                </a></li>
+            </ul>
+            <div class="navbar-profile">
+                <div class="profile-avatar">JD</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar-left">
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <div class="profile-card-header"></div>
+                <div class="profile-card-content">
+                    <div class="profile-card-avatar">JD</div>
+                    <div class="profile-card-name">John Doe</div>
+                    <div class="profile-card-title">Full Stack Developer at Tech Corp</div>
+                </div>
+                <div class="profile-card-stats">
+                    <div class="stat">
+                        <div class="stat-value">247</div>
+                        <div class="stat-label">Profile views</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">52</div>
+                        <div class="stat-label">Post impressions</div>
+                    </div>
+                </div>
+                <div class="profile-card-footer">
+                    <button class="btn-primary">View Profile</button>
+                </div>
+            </div>
+
+            <!-- Connections Widget -->
+            <div class="widget">
+                <div class="widget-header">Connections</div>
+                <div class="widget-content">
+                    <div class="widget-item">
+                        <div class="widget-item-title">500+ connections</div>
+                        <div class="widget-item-subtitle">Grow your network</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Feed -->
+        <main class="feed">
+            <!-- Post Composer -->
+            <div class="post-composer">
+                <div class="composer-header">
+                    <div class="composer-avatar">JD</div>
+                    <input type="text" class="composer-input" placeholder="Start a post, try writing with hashtags or @mentions">
+                </div>
+                <div class="composer-actions">
+                    <div class="composer-action">📷 Photo</div>
+                    <div class="composer-action">🎥 Video</div>
+                    <div class="composer-action">📝 Article</div>
+                    <div class="composer-action">😊 Poll</div>
+                </div>
+            </div>
+
+            <!-- Post 1 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="post-avatar">SM</div>
+                        <div class="post-author-info">
+                            <div class="post-author-name">Sarah Martinez</div>
+                            <div class="post-author-title">Product Manager at Innovation Labs</div>
+                            <div class="post-timestamp">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="post-menu">•••</div>
+                </div>
+                <div class="post-content">
+                    Excited to announce that our team just launched a new feature that will revolutionize how users interact with our platform! 🚀 This has been months in the making and I'm incredibly proud of what we've accomplished together.
+                </div>
+                <div class="post-stats">
+                    <span>👍 1,234 likes</span>
+                    <span>💬 89 comments</span>
+                    <span>↗️ 45 shares</span>
+                </div>
+                <div class="post-actions">
+                    <button class="post-action">👍 Like</button>
+                    <button class="post-action">💬 Comment</button>
+                    <button class="post-action">↗️ Share</button>
+                    <button class="post-action">📤 Send</button>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="post-avatar">AJ</div>
+                        <div class="post-author-info">
+                            <div class="post-author-name">Alex Johnson</div>
+                            <div class="post-author-title">Senior Software Engineer at TechFlow</div>
+                            <div class="post-timestamp">4 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="post-menu">•••</div>
+                </div>
+                <div class="post-content">
+                    Just finished reading an amazing article on the future of AI in software development. The insights about machine learning optimization are game-changing. Would love to hear your thoughts in the comments! 💭
+                </div>
+                <div class="post-stats">
+                    <span>👍 856 likes</span>
+                    <span>💬 124 comments</span>
+                    <span>↗️ 78 shares</span>
+                </div>
+                <div class="post-actions">
+                    <button class="post-action">👍 Like</button>
+                    <button class="post-action">💬 Comment</button>
+                    <button class="post-action">↗️ Share</button>
+                    <button class="post-action">📤 Send</button>
+                </div>
+            </div>
+
+            <!-- Post 3 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="post-avatar">ER</div>
+                        <div class="post-author-info">
+                            <div class="post-author-name">Emily Rodriguez</div>
+                            <div class="post-author-title">UX Designer at Creative Studios</div>
+                            <div class="post-timestamp">6 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="post-menu">•••</div>
+                </div>
+                <div class="post-content">
+                    Design thinking isn't just about creating beautiful interfaces—it's about solving real problems for real people. Today we conducted user research sessions that completely shifted our perspective on the project. Humbled and excited! 🎨
+                </div>
+                <div class="post-stats">
+                    <span>👍 2,103 likes</span>
+                    <span>💬 267 comments</span>
+                    <span>↗️ 156 shares</span>
+                </div>
+                <div class="post-actions">
+                    <button class="post-action">👍 Like</button>
+                    <button class="post-action">💬 Comment</button>
+                    <button class="post-action">↗️ Share</button>
+                    <button class="post-action">📤 Send</button>
+                </div>
+            </div>
+
+            <!-- Post 4 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="post-avatar">MC</div>
+                        <div class="post-author-info">
+                            <div class="post-author-name">Michael Chen</div>
+                            <div class="post-author-title">Data Scientist at Analytics Pro</div>
+                            <div class="post-timestamp">8 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="post-menu">•••</div>
+                </div>
+                <div class="post-content">
+                    Milestone achieved! 📊 Our new data pipeline is now processing 10x more data points than before with 50% faster query times. Big thanks to the entire team for their dedication and hard work. This is what teamwork looks like! 💪
+                </div>
+                <div class="post-stats">
+                    <span>👍 1,567 likes</span>
+                    <span>💬 198 comments</span>
+                    <span>↗️ 112 shares</span>
+                </div>
+                <div class="post-actions">
+                    <button class="post-action">👍 Like</button>
+                    <button class="post-action">💬 Comment</button>
+                    <button class="post-action">↗️ Share</button>
+                    <button class="post-action">📤 Send</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+            <!-- News Widget -->
+            <div class="widget">
+                <div class="widget-header">LinkedIn News</div>
+                <div class="widget-content">
+                    <div class="widget-item">
+                        <div class="widget-item-title">Tech Industry Booms in 2026</div>
+                        <div class="widget-item-subtitle">123K followers • 2 hours ago</div>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-item-title">Remote Work Trends Update</div>
+                        <div class="widget-item-subtitle">89K followers • 4 hours ago</div>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-item-title">AI Reshapes Job Market</div>
+                        <div class="widget-item-subtitle">156K followers • 6 hours ago</div>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-item-title">Startup Funding Records</div>
+                        <div class="widget-item-subtitle">94K followers • 8 hours ago</div>
+                    </div>
+                </div>
+                <div class="widget-footer">
+                    <a href="#">See more news</a>
+                </div>
+            </div>
+
+            <!-- Promoted Widget -->
+            <div class="widget">
+                <div class="widget-header">Promoted</div>
+                <div class="widget-content">
+                    <div class="widget-item">
+                        <div class="widget-item-title">Learn Python Today</div>
+                        <div class="widget-item-subtitle">Udemy • Sponsored</div>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-item-title">Cloud Computing Masterclass</div>
+                        <div class="widget-item-subtitle">Coursera • Sponsored</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="widget">
+                <div class="widget-content">
+                    <div style="padding: 16px; font-size: 12px; color: #666; line-height: 1.8;">
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">About</a> •
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">Accessibility</a> •
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">Help Center</a> •
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">Privacy & Terms</a> •
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">Ad Choices</a> •
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">Advertising</a> •
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">Business Services</a> •
+                        <a href="#" style="color: #0a66c2; text-decoration: none;">Get the app</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Interactive features
+        document.querySelectorAll('.post-action').forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                alert('You clicked: ' + action);
+            });
+        });
+
+        document.querySelector('.composer-input').addEventListener('click', function() {
+            alert('Post composer opened! (This is a demo)');
+        });
+
+        document.querySelectorAll('.composer-action').forEach(action => {
+            action.addEventListener('click', function() {
+                alert('You clicked: ' + this.textContent.trim());
+            });
+        });
+
+        document.querySelectorAll('.navbar-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.navbar-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelector('.profile-avatar').addEventListener('click', function() {
+            alert('Profile menu opened! (This is a demo)');
+        });
+    </script>
+</body>
+</html>
